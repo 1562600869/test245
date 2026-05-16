@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问题详情 - 社区问答平台</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo"><a href="/">问答社区</a></h1>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="搜索问题...">
+                    <button onclick="searchQuestions()">搜索</button>
+                </div>
+                <nav class="nav">
+                    <a href="/">首页</a>
+                    <a href="/tags.html">标签</a>
+                    <a href="/ask.html" id="askBtn" class="btn-primary">提问</a>
+                    <span id="userSection"></span>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main container">
+        <div class="content">
+            <div id="questionDetail" class="question-detail">
+            </div>
+            
+            <div id="answerSection" class="answers-section" style="display: none;">
+                <h3>回答 (<span id="answerCount">0</span>)</h3>
+                <div id="answersList" class="answers-list">
+                </div>
+            </div>
+            
+            <div id="answerFormSection" class="answer-form-section" style="display: none;">
+                <h3>提交回答</h3>
+                <textarea id="answerContent" placeholder="请输入您的回答（支持Markdown）..." rows="6"></textarea>
+                <button onclick="submitAnswer()" class="btn-primary">提交回答</button>
+            </div>
+        </div>
+        
+        <aside class="sidebar">
+            <div id="userPanel" class="card">
+                <h3 id="welcomeUser">欢迎</h3>
+                <div class="user-actions">
+                    <a href="/profile.html" class="btn-secondary">我的主页</a>
+                    <a href="/notifications.html" class="btn-secondary">通知中心</a>
+                    <button onclick="logout()" class="btn-secondary">退出登录</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>问题操作</h3>
+                <div class="question-actions">
+                    <button id="followQuestionBtn" onclick="toggleFollowQuestion()" class="btn-secondary">关注问题</button>
+                    <button id="editQuestionBtn" onclick="showEditQuestion()" class="btn-secondary" style="display: none;">编辑问题</button>
+                    <button id="closeQuestionBtn" onclick="closeQuestion()" class="btn-secondary" style="display: none;">关闭问题</button>
+                    <button id="inviteBtn" onclick="showInviteModal()" class="btn-secondary" style="display: none;">邀请回答</button>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <div id="editModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeEditModal()">&times;</span>
+            <h3>编辑问题</h3>
+            <input type="text" id="editTitle" placeholder="问题标题">
+            <textarea id="editContent" placeholder="问题详情（支持Markdown）..." rows="6"></textarea>
+            <input type="text" id="editTags" placeholder="标签（用逗号分隔）">
+            <button onclick="saveEditQuestion()" class="btn-primary">保存修改</button>
+        </div>
+    </div>
+
+    <div id="inviteModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeInviteModal()">&times;</span>
+            <h3>邀请回答</h3>
+            <div id="inviteUserList" class="invite-user-list">
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            loadQuestionDetail();
+            loadHotTags();
+        });
+    </script>
+</body>
+</html>

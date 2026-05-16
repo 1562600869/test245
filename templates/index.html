@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>社区问答平台</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo"><a href="/">问答社区</a></h1>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="搜索问题...">
+                    <button onclick="searchQuestions()">搜索</button>
+                </div>
+                <nav class="nav">
+                    <a href="/">首页</a>
+                    <a href="/tags.html">标签</a>
+                    <a href="/ask.html" id="askBtn" class="btn-primary">提问</a>
+                    <span id="userSection"></span>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main container">
+        <div class="content">
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="loadQuestions('newest')">最新</button>
+                <button class="filter-btn" onclick="loadQuestions('hot')">最热</button>
+                <button class="filter-btn" onclick="loadQuestions('unanswered')">未回答</button>
+            </div>
+            
+            <div id="questionsList" class="questions-list">
+            </div>
+        </div>
+        
+        <aside class="sidebar">
+            <div id="authPanel" class="card">
+                <h3>登录</h3>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <input type="text" id="username" placeholder="用户名" required>
+                    <input type="password" id="password" placeholder="密码" required>
+                    <button type="submit" class="btn-primary">登录</button>
+                </form>
+                <p style="margin-top: 10px; text-align: center;">
+                    没有账号？<a href="#" onclick="showRegister()">注册</a>
+                </p>
+                <p style="margin-top: 10px; font-size: 12px; color: #666;">
+                    默认账号: user1-user5, 密码: 123456
+                </p>
+            </div>
+            
+            <div id="userPanel" class="card" style="display: none;">
+                <h3 id="welcomeUser">欢迎</h3>
+                <div class="user-actions">
+                    <a href="/profile.html" class="btn-secondary">我的主页</a>
+                    <a href="/notifications.html" class="btn-secondary">通知中心</a>
+                    <button onclick="logout()" class="btn-secondary">退出登录</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>热门标签</h3>
+                <div id="hotTags" class="tag-list">
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
